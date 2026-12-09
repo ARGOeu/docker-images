@@ -27,9 +27,6 @@ RUN groupadd -g 1000 jenkins && \
 ADD epel-9-ams/files/etc/rpm-repo.conf /root/scripts/rpm-repo.conf
 ADD epel-9-ams/files/scripts/scp-upload.sh /root/scripts/scp-upload.sh
 ADD epel-9-ams/files/scripts/pyenv.sh /home/jenkins/
-RUN pip3 install -U pip setuptools==69.2.0
-RUN pip3 install mock httmock tox-current-env requests pytest coverage unittest-xml-reporting aiofiles lxml unidecode freezegun pyOpenSSL
-RUN dnf -y install python3-devel python3-setuptools python3-requests python3.11-devel python3.11-setuptools python3.11-requests python3-build python3-installer python3-toml
 RUN dnf -y install mock bc
 RUN dnf config-manager --set-enabled crb && dnf install -y \
     perl-generators \
@@ -47,12 +44,13 @@ RUN dnf config-manager --set-enabled crb && dnf install -y \
     perl-Test-Pod \
     perl-Test-Pod-Coverage \
     perl-TimeDate
+RUN dnf -y install python3-devel python3-setuptools python3-requests python3.11-devel python3.12-devel python3.12-setuptools python3.11-setuptools python3.11-requests python3-build python3-installer python3-toml python3-tox-current-env
 RUN dnf -y install python3-wheel pyproject-rpm-macros
-RUN python3.9 -m venv /opt/poetry-tool/
+RUN python3.12 -m venv /opt/poetry-tool/
 RUN sh -c '\
   . /opt/poetry-tool/bin/activate \
   && pip install -U pip \
-  && pip install setuptools==69.2.0 \
+  && pip install setuptools \
   && pip install -U poetry'
 RUN ln -s /opt/poetry-tool/bin/poetry /usr/local/bin/
 RUN useradd mockbuild
