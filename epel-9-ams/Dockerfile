@@ -78,7 +78,6 @@ RUN source $HOME/pyenv.sh && pyenv install --list | grep ' 3.7' | tail -n1 | xar
 RUN source $HOME/pyenv.sh && pyenv install --list | grep ' 3.8' | tail -n1 | xargs pyenv install
 RUN source $HOME/pyenv.sh && pyenv install --list | grep ' 3.9' | tail -n1 | xargs pyenv install
 RUN source $HOME/pyenv.sh && pyenv install --list | grep ' 3.10' | tail -n1 | xargs pyenv install
-RUN source $HOME/pyenv.sh && pyenv install --list | grep ' 3.11' | tail -n1 | xargs pyenv install
 RUN source $HOME/pyenv.sh && pyenv local system
 RUN rm $HOME/.python-version
 USER root
