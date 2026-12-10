@@ -44,9 +44,22 @@ RUN dnf config-manager --set-enabled crb && dnf install -y \
     perl-Test-Pod \
     perl-Test-Pod-Coverage \
     perl-TimeDate
-RUN dnf -y install python3-devel python3-setuptools python3-requests python3.11-devel python3.12-devel python3.12-setuptools python3.11-setuptools python3.11-requests python3-build python3-installer python3-toml python3-tox-current-env
+RUN dnf -y install \
+	python3-build \
+	python3-coverage \
+	python3-devel \
+	python3-installer \
+	python3-requests \
+	python3-setuptools \
+	python3-toml \
+	python3-tox-current-env \
+	python3.11-devel \
+	python3.11-requests \
+	python3.11-setuptools \
+	python3.12-devel \
+	python3.12-setuptools
 RUN dnf -y install python3-wheel pyproject-rpm-macros
-RUN python3.12 -m venv /opt/poetry-tool/
+RUN python3.9 -m venv /opt/poetry-tool/
 RUN sh -c '\
   . /opt/poetry-tool/bin/activate \
   && pip install -U pip \
