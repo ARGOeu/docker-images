@@ -50,6 +50,7 @@ RUN dnf -y install \
     python3-devel \
     python3-httmock \
     python3-installer \
+    python3-lxml \
     python3-pytest \
     python3-requests \
     python3-setuptools \
@@ -61,6 +62,8 @@ RUN dnf -y install \
     python3.12-devel \
     python3.12-setuptools
 RUN dnf -y install python3-wheel pyproject-rpm-macros
+# 3.2.0 is the last xmlrunner release supporting the system Python 3.9.
+RUN python3 -m pip install --no-deps unittest-xml-reporting==3.2.0
 RUN python3.9 -m venv /opt/poetry-tool/
 RUN sh -c '\
   . /opt/poetry-tool/bin/activate \
